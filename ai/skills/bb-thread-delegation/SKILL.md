@@ -8,6 +8,19 @@ description: Delegate work to bb child threads and settle them correctly. Use wh
 You are responsible for every child you spawn: for starting it, for judging it
 fairly, and for leaving it terminal.
 
+## Choose reasoning effort
+
+Use `medium` for bounded workers, mechanical tasks, and well-specified subtasks.
+Default to `high` for implementation, orchestration, debugging, and reviews.
+Use `xhigh` only for deep audits, architecture, root-cause deadlocks, and final
+high-risk reviews. Name the reason for each escalation. Never make `xhigh` a
+standing default for a lead or worker.
+
+Escalate when a miss costs more than the wait. On GPT-6.3 Astra in Codex,
+[`high`](https://aicostdb.com/agents/codex-gpt-6-3-astra-high) and
+[`xhigh`](https://aicostdb.com/agents/codex-gpt-6-3-astra-xhigh) tied on the
+benchmark index, but `xhigh` cost about 55% more and took about 40% longer.
+
 ## Spawn
 
 Spawn with `--parent-self` and confirm the child's `parentThreadId` is you.
