@@ -44,7 +44,7 @@
       "skills": ["improve"]
     },
     {
-      "source": "EveryInc/compound-engineering-plugin",
+      "source": "https://github.com/EveryInc/compound-engineering-plugin/tree/compound-engineering-v3.40.0",
       "skills": ["ce-code-review"]
     },
     {
